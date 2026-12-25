@@ -8,6 +8,7 @@ Static site, published by GitHub Pages straight from the root of `main`. Pushing
 - After any change in `_src/`, run `node _src/build.mjs`. It rewrites `index.html`, `work/*.html`, `tools/*.html`, `404.html`, `sitemap.xml` and `robots.txt`.
 - Never edit the generated HTML by hand: the next build overwrites it.
 - To add a project, add an entry to the `work` array in `_src/content.mjs` (copy an existing one), then build. To add a ZeroToGame tool, add an entry to `tools`.
+- Images are kept in the site, never hot-linked: put stills in `assets/stills/` as 1280 by 720 JPEGs (or give the still its own `w` and `h`). Visitors who cannot reach YouTube must still see them.
 
 ## Design direction ("Field notes", agreed with the owner)
 

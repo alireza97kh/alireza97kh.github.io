@@ -247,11 +247,15 @@ const extBtn = (label, href, cls = 'btn-secondary') =>
 
 /* ── Home ── */
 
+// A site-relative image address gets the page's root in front; a full URL is left alone
+const imgSrc = (root, src) => (/^https?:\/\//.test(src) ? src : `${root}${src}`);
+const stillSize = (s) => `width="${s.w || 1280}" height="${s.h || 720}"`;
+
 function workCard(w, root) {
   const c = w.card;
   const cls = { lead: ' card--lead', wide: ' card--wide', narrow: ' card--narrow', text: ' card--wide card--text' }[c.layout] || '';
   const media = w.still
-    ? `<div class="card-media"><img${w.still.crop === 'right' ? ' class="crop-right"' : ''} src="${w.still.src}" alt="${esc(w.still.alt)}" width="1280" height="720" loading="lazy" decoding="async"></div>`
+    ? `<div class="card-media"><img${w.still.crop === 'right' ? ' class="crop-right"' : ''} src="${imgSrc(root, w.still.src)}" alt="${esc(w.still.alt)}" ${stillSize(w.still)} loading="lazy" decoding="async"></div>`
     : '';
   return `<article class="card${cls}" data-reveal>
         ${media}
@@ -391,7 +395,7 @@ export function homePage() {
     ${secHead(h.videos.heading, h.videos.note, 'videos')}
     <div class="vid-row">
       ${h.videos.items.map((v) => `<a class="vid" href="${v.href}" target="_blank" rel="noopener noreferrer">
-        <div class="vid-thumb"><img src="${v.img}" alt="${esc(v.alt)}" width="1280" height="720" loading="lazy" decoding="async"><span class="play-chip">${icon('play')}YouTube</span></div>
+        <div class="vid-thumb"><img src="${imgSrc(root, v.img)}" alt="${esc(v.alt)}" width="1280" height="720" loading="lazy" decoding="async"><span class="play-chip">${icon('play')}YouTube</span></div>
         <p class="vid-title">${v.title}</p>
       </a>`).join('\n      ')}
     </div>
@@ -439,7 +443,7 @@ export function workPage(w, index) {
     ? `<figure class="fig case-fig">
       <div class="video">
         <button class="video-btn" type="button" data-video="${w.video.id}" data-title="${esc(w.video.caption)}">
-          <img${w.still.crop === 'right' ? ' class="crop-right"' : ''} src="${w.still.src}" alt="${esc(w.still.alt)}" width="1280" height="720">
+          <img${w.still.crop === 'right' ? ' class="crop-right"' : ''} src="${imgSrc(root, w.still.src)}" alt="${esc(w.still.alt)}" ${stillSize(w.still)}>
           <span class="play-chip">${icon('play')}${w.video.label}</span>
         </button>
       </div>
