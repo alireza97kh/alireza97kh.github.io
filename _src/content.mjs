@@ -1,7 +1,9 @@
 // All words and facts on the site live here. Edit this file, then run:  node _src/build.mjs
 // Text fields may contain inline HTML. Keep facts to what is true and checkable.
 
-const yt = (id, frame = 'maxresdefault') => `https://img.youtube.com/vi/${id}/${frame}.jpg`;
+// Stills are files in assets/stills/, kept in the site so they load without YouTube.
+// They are 1280 by 720 unless a still gives its own w and h.
+const still = (name) => `assets/stills/${name}.jpg`;
 const docs = 'https://alireza97kh.github.io/zerotogame-docs/';
 
 export const site = {
@@ -133,9 +135,9 @@ export const home = {
     heading: 'On YouTube',
     note: 'ZeroToGame by AliReza: gameplay showcases and the systems behind them.',
     items: [
-      { title: 'Everyone’s Train Town gameplay showcase', href: 'https://www.youtube.com/watch?v=F9coDnuH7TU', img: yt('F9coDnuH7TU'), alt: 'Everyone’s Train Town: an isometric town with tracks and buildings' },
-      { title: 'Dobiel MOBA gameplay demo', href: 'https://www.youtube.com/watch?v=HMJwhbS_e68', img: yt('HMJwhbS_e68'), alt: 'Dobiel: a hero beside a tower, with ability buttons on screen' },
-      { title: 'DinoWay casual puzzle game', href: 'https://www.youtube.com/shorts/VS3cV1VbruY', img: yt('VS3cV1VbruY'), alt: 'DinoWay: a blue dinosaur on the character screen' },
+      { title: 'Everyone’s Train Town gameplay showcase', href: 'https://www.youtube.com/watch?v=F9coDnuH7TU', img: still('train-town'), alt: 'Everyone’s Train Town: an isometric town with tracks and buildings' },
+      { title: 'Dobiel MOBA gameplay demo', href: 'https://www.youtube.com/watch?v=HMJwhbS_e68', img: still('dobiel'), alt: 'Dobiel: a hero beside a tower, with ability buttons on screen' },
+      { title: 'DinoWay casual puzzle game', href: 'https://www.youtube.com/shorts/VS3cV1VbruY', img: still('dinoway'), alt: 'DinoWay: a blue dinosaur on the character screen' },
     ],
     channel: 'Open the channel',
   },
@@ -157,7 +159,7 @@ export const work = [
       text: 'A team-based online hero shooter with 100K+ registered players. I owned the technical stack: multiplayer, server-side hit validation, lag compensation, the tournament system and core combat.',
       figures: [['Registered players', '100K+'], ['Festival awards', '3'], ['FPS gain', '20%+']],
     },
-    still: { src: yt('Ndxj9DbeLCI', 'maxres3'), alt: 'Pookeh gameplay: heroes fighting across a grass map, seen from above', crop: 'right' },
+    still: { src: still('pookeh'), w: 760, h: 720, alt: 'Pookeh gameplay: heroes fighting across a grass map, seen from above' },
     lede: 'A team-based online hero shooter for PC and Android. I was lead gameplay developer and owned the technical stack, from server architecture to hit validation.',
     meta: 'ANU Game Studio · Sep 2023 – Sep 2024',
     video: { id: 'Ndxj9DbeLCI', label: 'Play gameplay', caption: 'Pookeh, competitive PvP gameplay' },
@@ -219,7 +221,7 @@ export const work = [
       meta: 'iOS and Android · Simulation builder · Sole engineer',
       text: 'A railway-town builder with 106K+ installs. I was the only engineer on a team of eight and built every system: economy, trains, building, UI, SDK integrations and a live content pipeline.',
     },
-    still: { src: yt('F9coDnuH7TU'), alt: 'Everyone’s Train Town gameplay: an isometric town with tracks, buildings and a train' },
+    still: { src: still('train-town'), alt: 'Everyone’s Train Town gameplay: an isometric town with tracks, buildings and a train' },
     lede: 'A mobile simulation builder with 106K+ installs on iOS and Android. I was the only engineer on a team of eight and built every system from scratch.',
     meta: 'Alif Game Studio · Sep 2024 – Present',
     video: { id: 'F9coDnuH7TU', label: 'Play gameplay', caption: 'Everyone’s Train Town, gameplay showcase' },
@@ -276,7 +278,7 @@ export const work = [
       meta: 'PC · MOBA prototype · Solo developer',
       text: 'A multiplayer MOBA prototype on a custom TCP/UDP layer, server-authoritative with client-side prediction. Three years, no networking library.',
     },
-    still: { src: yt('HMJwhbS_e68'), alt: 'Dobiel gameplay: a hero beside a tower, with ability buttons on screen' },
+    still: { src: still('dobiel'), alt: 'Dobiel gameplay: a hero beside a tower, with ability buttons on screen' },
     lede: 'A multiplayer MOBA prototype I built alone over three years, on a TCP/UDP networking layer written from raw sockets.',
     meta: 'Dobiel Game Studio · Jul 2017 – Mar 2020',
     video: { id: 'HMJwhbS_e68', label: 'Play demo', caption: 'Dobiel, server-authoritative multiplayer prototype' },
@@ -330,7 +332,7 @@ export const work = [
       meta: 'Android · Casual puzzle · Co-developer',
       text: 'A casual puzzle game built and published with two friends in 90 days. Players find their way by following procedurally generated footsteps.',
     },
-    still: { src: yt('VS3cV1VbruY'), alt: 'DinoWay: a blue dinosaur on the character screen' },
+    still: { src: still('dinoway'), alt: 'DinoWay: a blue dinosaur on the character screen' },
     lede: 'A casual mobile puzzle game built and published with two friends in three months, alongside a full-time job.',
     meta: 'Independent · Sep 2024 – Nov 2024',
     video: { id: 'VS3cV1VbruY', label: 'Play gameplay', caption: 'DinoWay, casual mobile gameplay' },
