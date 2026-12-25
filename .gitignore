@@ -1,0 +1,10 @@
+# Separate repositories that sit in this folder for reference. They deploy on their own.
+/zerotogame-docs/
+/zerotogame-platform/
+
+# Local tooling
+.claude/launch.json
+.claude/settings.local.json
+node_modules/
+.DS_Store
+Thumbs.db
